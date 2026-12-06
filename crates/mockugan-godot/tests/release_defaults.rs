@@ -1,6 +1,7 @@
 //! Checks on the Godot project files that no Rust code covers: the web build ships with
 //! a loading screen, without dev defaults, single-threaded (REQ-DEP-02, REQ-DEP-03), and
-//! the layout scales with touch input wired (REQ-UI-06).
+//! the layout scales with touch input wired (REQ-UI-06), and the README links the live
+//! deploy (REQ-DEP-01).
 
 const SETTINGS: &str = include_str!("../../../godot/scripts/settings.gd");
 const PROJECT: &str = include_str!("../../../godot/project.godot");
@@ -8,6 +9,7 @@ const PRESETS: &str = include_str!("../../../godot/export_presets.cfg");
 const BOARD: &str = include_str!("../../../godot/scripts/board.gd");
 const MAIN: &str = include_str!("../../../godot/scripts/main.gd");
 const PAGES: &str = include_str!("../../../.github/workflows/pages.yml");
+const README: &str = include_str!("../../../README.md");
 
 #[test]
 fn test_req_dep_02_web_build_has_a_loading_screen() {
@@ -43,4 +45,13 @@ fn test_req_ui_06_layout_scales_and_takes_touch() {
     }
     assert!(BOARD.contains("InputEventScreenDrag"), "two-finger pinch");
     assert!(MAIN.contains("Turn your device sideways"), "portrait hint");
+}
+
+#[test]
+fn test_req_dep_01_readme_links_the_live_game() {
+    let first_section = README.split("\n## ").next().unwrap_or_default();
+    assert!(
+        first_section.contains("View this game at https://"),
+        "README's first section must say `View this game at <URL>` with the live link"
+    );
 }

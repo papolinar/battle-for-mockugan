@@ -1,5 +1,7 @@
 # Battle for Mockugan
 
+View this game at https://papolinar.github.io/battle-for-mockugan/
+
 Browser strategy game with an original setting. Rules engine in Rust, UI in Godot 4 via godot-rust (gdext), web build via WebAssembly.
 
 Spec: [SPEC.md](SPEC.md). Milestones: [PLAN.md](PLAN.md). Checklist: [TASKS.md](TASKS.md).

@@ -137,8 +137,8 @@ All of M6.5:
 - [x] Release readiness: loading screen (REQ-DEP-02), release defaults (REQ-DEP-03), THIRD_PARTY complete, secret/PII scan
 - [x] Deploy prep: GitHub Pages workflow + README "Deploy" section
 - [x] User: pick a LICENSE (MIT, copyright papolinar, added 2026-12-06)
-- [ ] User: first commit, create the GitHub repo, push, enable Pages (Source: GitHub Actions)
-- [ ] README top line: `View this game at <URL>` with the live link, plus the CI check for it (REQ-DEP-01)
+- [x] User: first commit, create the GitHub repo, push, enable Pages (Source: GitHub Actions)
+- [x] README top line: `View this game at <URL>` with the live link, plus the CI check for it (REQ-DEP-01)
 - [ ] Friends' playtest round; feed results into M6.7 / M7
 - [ ] Later, own session: mobile pass (somewhat playable on a real phone now; bigger touch targets, phone layout, hover panel after pinch, iPhone taps)
 
