@@ -1,0 +1,10 @@
+# Web build of the Godot extension (nightly + -Zbuild-std). Flags from the godot-rust book, no-threads variant.
+[target.wasm32-unknown-emscripten]
+rustflags = [
+    "-C", "link-args=-sSIDE_MODULE=2",
+    "-C", "llvm-args=-enable-emscripten-cxx-exceptions=0",
+    "-Z", "default-visibility=hidden",
+    "-Z", "link-native-libraries=no",
+    # Nightly removed -Zemscripten-wasm-eh=false; unwinding now imports a __cpp_exception tag Godot's template lacks.
+    "-C", "panic=abort",
+]

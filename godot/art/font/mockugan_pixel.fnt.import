@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://bsxemuhimv5fa"
+path="res://.godot/imported/mockugan_pixel.fnt-c22c8821a95433da7e4ef05477bee4d8.fontdata"
+
+[deps]
+
+source_file="res://art/font/mockugan_pixel.fnt"
+dest_files=["res://.godot/imported/mockugan_pixel.fnt-c22c8821a95433da7e4ef05477bee4d8.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

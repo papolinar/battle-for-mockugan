@@ -1,0 +1,32 @@
+// Combat token mix and shared supplies (SPEC §3, REQ-CMP-02, REQ-CMP-03, REQ-CMP-05).
+// All counts are tuning values. Blessing strength is the bonus it adds; diplomacy,
+// raid and bluff have strength 0. The clan token (27th) is in clans.ron.
+(
+    base_mix: [
+        (kind: Army, strength: 1, count: 4),
+        (kind: Army, strength: 2, count: 3),
+        (kind: Army, strength: 3, count: 2),
+        (kind: Army, strength: 4, count: 1),
+        (kind: Army, strength: 5, count: 1),
+        (kind: Navy, strength: 1, count: 2),
+        (kind: Navy, strength: 2, count: 2),
+        (kind: Navy, strength: 3, count: 1),
+        (kind: Shinobi, strength: 1, count: 2),
+        (kind: Shinobi, strength: 2, count: 1),
+        (kind: Blessing, strength: 1, count: 2),
+        (kind: Blessing, strength: 2, count: 1),
+        (kind: Diplomacy, strength: 0, count: 1),
+        (kind: Raid, strength: 0, count: 2),
+        (kind: Bluff, strength: 0, count: 1),
+    ],
+    control_tokens_per_clan: 30,
+    supplies: [
+        (kind: Peace, count: 15, honor: 0, defense: 0),
+        (kind: ScorchedEarth, count: 15, honor: 0, defense: 0),
+        (kind: HonorBonus, count: 4, honor: 2, defense: 0),
+        (kind: DefenseBonus, count: 4, honor: 1, defense: 2),
+        (kind: Shrine, count: 1, honor: 0, defense: 0),
+        (kind: Harbor, count: 1, honor: 0, defense: 0),
+        (kind: Battlefield, count: 1, honor: 0, defense: 0),
+    ],
+)

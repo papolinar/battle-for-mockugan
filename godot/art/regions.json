@@ -1,0 +1,46 @@
+{
+ "amber_plains": {
+  "color": "#e0c379",
+  "terrain": "plains"
+ },
+ "high_coils": {
+  "color": "#a8c095",
+  "terrain": "mountains"
+ },
+ "jade_isle": {
+  "color": "#80bea0",
+  "terrain": "forest"
+ },
+ "lantern_hills": {
+  "color": "#d29c8f",
+  "terrain": "hills"
+ },
+ "north_blight": {
+  "color": "#7a4e42",
+  "terrain": "blight"
+ },
+ "pilgrim_valley": {
+  "color": "#cdba8c",
+  "terrain": "hills"
+ },
+ "reedmarch": {
+  "color": "#a8c2c7",
+  "terrain": "marsh"
+ },
+ "shellwall": {
+  "color": "#b4b5b0",
+  "terrain": "hills"
+ },
+ "silkwood": {
+  "color": "#c1adb9",
+  "terrain": "forest"
+ },
+ "south_blight": {
+  "color": "#7a4e42",
+  "terrain": "blight"
+ },
+ "windsteppe": {
+  "color": "#e5ba89",
+  "terrain": "plains"
+ }
+}

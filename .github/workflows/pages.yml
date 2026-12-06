@@ -1,0 +1,83 @@
+# Builds the web export (scripts/build-web.sh release) and publishes it to GitHub Pages.
+# The build is single-threaded, so Pages needs no COOP/COEP headers.
+# Enable once in the repo: Settings > Pages > Source: GitHub Actions.
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+  GODOT_VERSION: 4.7.2
+  # SHA-512 from the release's SHA512-SUMS.txt; a changed download fails the build.
+  GODOT_SHA512: 9aa00f7a605200940bce3027a567b782f49bd8e940dd06ae9e987bd65aee1b1467edd56ed84fcdcbdd44354bf613bdbb4e5d2913e925850368e150c59ed54c65
+  TEMPLATES_SHA512: ca4d71c4d7b81dfc15d1a98baa07534aa95b03fdda78a0075b06672e1648d2e5f40980c9adc28d23e1b92e732ee7bf3461997aa804af74ec2fcd7a93ccb84079
+  EMSDK_VERSION: 4.0.11
+  NIGHTLY: nightly-2026-12-04
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Cache Godot, templates and emsdk
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/godot-dl
+            ~/emsdk
+          key: web-tools-${{ env.GODOT_VERSION }}-${{ env.EMSDK_VERSION }}
+
+      - name: Install libclang (gdext api-custom bindings)
+        run: sudo apt-get update && sudo apt-get install -y libclang-dev
+
+      - name: Install Godot and export templates
+        run: scripts/ci/install-godot.sh
+
+      - name: Install emsdk
+        run: |
+          if [ ! -x ~/emsdk/emsdk ]; then
+            git clone --depth 1 --branch "$EMSDK_VERSION" https://github.com/emscripten-core/emsdk.git ~/emsdk
+          fi
+          ~/emsdk/emsdk install "$EMSDK_VERSION"
+          ~/emsdk/emsdk activate "$EMSDK_VERSION"
+
+      - name: Install Rust nightly for wasm
+        run: rustup toolchain install "$NIGHTLY" --profile minimal --component rust-src
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: web
+
+      - name: Build web export
+        run: scripts/build-web.sh release
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: godot/build/web
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

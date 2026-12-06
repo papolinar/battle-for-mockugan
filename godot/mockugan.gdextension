@@ -1,0 +1,14 @@
+[configuration]
+entry_symbol = "gdext_rust_init"
+compatibility_minimum = 4.7
+reloadable = true
+
+[libraries]
+macos.debug = "res://../target/debug/libmockugan_godot.dylib"
+macos.release = "res://../target/release/libmockugan_godot.dylib"
+linux.debug.x86_64 = "res://../target/debug/libmockugan_godot.so"
+linux.release.x86_64 = "res://../target/release/libmockugan_godot.so"
+windows.debug.x86_64 = "res://../target/debug/mockugan_godot.dll"
+windows.release.x86_64 = "res://../target/release/mockugan_godot.dll"
+web.debug.wasm32 = "res://../target/wasm32-unknown-emscripten/debug/mockugan_godot.wasm"
+web.release.wasm32 = "res://../target/wasm32-unknown-emscripten/release/mockugan_godot.wasm"

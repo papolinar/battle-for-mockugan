@@ -1,0 +1,31 @@
+# Secrets and local config: never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+*.keystore
+credentials*.json
+service-account*.json
+secrets.*
+.npmrc
+.pypirc
+
+# Local data and logs that may contain PII
+*.log
+*.sqlite
+*.db
+dumps/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Rust build output
+/target/

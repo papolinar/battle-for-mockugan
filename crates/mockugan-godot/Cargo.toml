@@ -1,0 +1,28 @@
+[package]
+name = "mockugan-godot"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[features]
+# Web build without threads: no SharedArrayBuffer, so no COOP/COEP headers needed.
+nothreads = ["godot/experimental-wasm-nothreads"]
+
+[dependencies]
+mockugan-core.workspace = true
+mockugan-ai = { path = "../mockugan-ai" }
+mockugan-data = { path = "../mockugan-data" }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "=1.0.145"
+
+[target.'cfg(not(target_family = "wasm"))'.dependencies]
+godot = { workspace = true, features = ["api-4-7"] }
+
+# Web needs bindings generated for 32-bit layout: api-custom reads them from the local Godot binary (GODOT4_BIN).
+[target.'cfg(target_family = "wasm")'.dependencies]
+godot = { workspace = true, features = ["api-custom", "experimental-wasm", "lazy-function-tables"] }
